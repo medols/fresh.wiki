@@ -1,6 +1,6 @@
 # Fresh multi-core
 
-Managing nodes (threads) and collective communications require extensive coding.
+Managing large sets of threads (nodes) and collective communications requires extensive coding.
 
 Follows an example of multi-core program that broadcasts 0..7 from node 0 to nodes [0,1,2,3]:
 
