@@ -4,6 +4,10 @@ Welcome to the fresh wiki!
 
 Fresh-mc is a ruby gem for exploring many-core programming with mpi.
 
+Follows a multi-core program that broadcasts 0..7 from node 0 to nodes [0,1,2,3].
+
+Managing nodes (threads) and collective communications require extensive coding.
+
 ```ruby
 require 'rubinius/actor'
 
@@ -37,7 +41,7 @@ sleep 1
 p result
 ```
 
-It can be coded in fresh:
+Fresh reduces the complexity with the [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and [Actor:bcast](http://www.rubydoc.info/gems/fresh-mc/Rubinius/Actor:bcast)
 
 ```ruby
 require "fresh-mc"
