@@ -4,7 +4,7 @@ Welcome to the fresh wiki!
 
 Fresh-mc is a ruby gem for exploring many-core programming with mpi.
 
-```shell
+```ruby
 require 'rubinius/actor'
 
 result=[[],[],[],[]]
@@ -39,7 +39,7 @@ p result
 
 It can be coded in fresh:
 
-```shell
+```ruby
 require "fresh-mc"
 
 p proc{8.times.map{|i| bcast [i] , [0] , 0 , 0..3}.flatten }*4
