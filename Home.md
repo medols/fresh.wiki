@@ -2,7 +2,7 @@
 
 Managing large sets of threads (nodes) with their respective collective communications (links) may require extensive coding when dealing with complex system topologies.
 
-Fresh aims at reducing the code complexity of such cases.
+Fresh aims at reducing the code complexity in such cases.
 
 ## Simple broadcast
 
