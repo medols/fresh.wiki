@@ -2,6 +2,8 @@
 
 Managing large sets of threads (nodes) and collective communications requires extensive coding.
 
+## Simple broadcast example
+
 Follows an example of multi-core program that broadcasts 0..7 from node 0 to nodes [0,1,2,3]:
 
 ```ruby
@@ -42,7 +44,7 @@ Fresh reduces the complexity with the [Proc:*](http://www.rubydoc.info/gems/fres
 ```ruby
 require "fresh-mc"
 
-p proc{8.times.map{|i| bcast [i] , [0] , 0 , 0..3}.flatten }*4
+p proc{8.times.map{|i| bcast [i] , [0] , from:0 , to:0..3}.flatten }*4
 ```
 
 
