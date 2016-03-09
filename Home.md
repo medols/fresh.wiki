@@ -51,9 +51,9 @@ p proc{8.times.map{|i| bcast [i], from:root , to:all}.flatten }*4
 
 ## Simple multistage
 
-In this example, the multi-core program distributes input values from stage one generator nodes [4,5] to stage two processing nodes [1,2,3], then gathers all results in the stage three display node [0].
+In this example, the multi-core program distributes input values from two generator nodes (stage one) to three processing nodes (stage two), then gathers all results in one display node (stage three).
 
-Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier, the gather [Fresh:gather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#gather-instance_method) and the allgather  the allgather [Fresh:allgather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#allgather-instance_method) methods.
+Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the gather [Fresh:gather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#gather-instance_method) and the allgather [Fresh:allgather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#allgather-instance_method) methods.
 
 ```ruby
 require 'rubinius/actor'
