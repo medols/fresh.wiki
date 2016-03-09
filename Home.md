@@ -2,9 +2,11 @@
 
 Managing large sets of threads (nodes) and collective communications requires extensive coding.
 
-## Simple broadcast example
+## Simple broadcast
 
-Follows an example of multi-core program that broadcasts 0..7 from node 0 to nodes [0,1,2,3]:
+In this example, the multi-core program broadcasts 0..7 from node root [0] to all nodes [0,1,2,3].
+
+Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#bcast-instance_method) methods.
 
 ```ruby
 require 'rubinius/actor'
@@ -39,7 +41,7 @@ sleep 1
 p result
 ```
 
-Fresh reduces the complexity with the [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the [Actor:bcast](http://www.rubydoc.info/gems/fresh-mc/Rubinius/Actor:bcast) methods:
+Using the frehs-mc gem the code becomes:
 
 ```ruby
 require "fresh-mc"
@@ -47,4 +49,95 @@ require "fresh-mc"
 p proc{8.times.map{|i| bcast [i], from:root , to:all}.flatten }*4
 ```
 
+## Simple multistage
 
+In this example, the multi-core program distributes input values from stage one generator nodes [4,5] to stage two processing nodes [1,2,3], then gathers all results in the stage three display node [0].
+
+Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier, the gather [Fresh:gather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#gather-instance_method) and the allgather  the allgather [Fresh:allgather](http://www.rubydoc.info/gems/fresh-mc/0.2.95/Fresh#allgather-instance_method) methods.
+
+```ruby
+require 'rubinius/actor'
+
+value= [[4,2,3,8,4,6,1],[2,4,8,16,32,64,48]] 
+coef = [1,2,1,2,1,2,3,2,3,2,1,2,1,2,1,2,3,2,3,2]
+
+slave_node_3 = nil
+slave_node_4 = nil
+slave_node_5 = nil
+slave_node_0 = nil
+
+generate=proc do |rank|
+  Rubinius::Actor.receive 
+  value[rank-1].each do |s|
+    (0..2).each do |i| 
+       Rubinius::Actor.receive 
+     end
+     slave_node_3 << s
+     slave_node_4 << s
+     slave_node_5 << s 
+    end
+end
+
+generator_1 = Rubinius::Actor.spawn 1, &generate
+generator_2 = Rubinius::Actor.spawn 2, &generate
+
+process=proc do |rank|
+  Rubinius::Actor.receive 
+  loop do
+    generator_1 << 1
+    inval1=Rubinius::Actor.receive
+    generator_2 << 1
+    inval2=Rubinius::Actor.receive
+    value_03= inval1 * coef[2*rank-5] + inval2 * coef[2*rank-4]
+    slave_node_0 << [rank, value_03]
+  end
+end
+
+slave_node_3 = Rubinius::Actor.spawn 3, &process
+slave_node_4 = Rubinius::Actor.spawn 4, &process
+slave_node_5 = Rubinius::Actor.spawn 5, &process
+
+display=proc  do
+  Rubinius::Actor.receive 
+  loop do
+    for i in 0..2
+      inval=Rubinius::Actor.receive
+      inval1=inval[1] if inval[0]==3 
+      inval2=inval[1] if inval[0]==4 
+      inval3=inval[1] if inval[0]==5 
+    end
+    outval= inval1 * coef[7] + inval2 * coef[8] + inval3 * coef[9]
+    STDOUT.puts outval.to_s
+    STDOUT.flush
+  end
+end
+
+slave_node_0 = Rubinius::Actor.spawn 0, &display
+
+generator_1 << 1
+generator_2 << 1
+slave_node_3 << 1
+slave_node_4 << 1
+slave_node_5 << 1
+slave_node_0 << 1
+
+sleep 1
+```
+
+Using the frehs-mc gem the code becomes:
+
+```ruby
+require "fresh-mc"
+
+val=[[4,2,3,8,4,6,1],[2,4,8,16,32,64,48]]*3
+coef=[0,1,2,1,2,1,2,3,2,3,2,0,0]
+
+puts (
+  proc{
+    7.times.map{|i|
+      buf = coef[2*rank,2] * allgather( [val[rank][i]] , from:[4,5] , to:[1,2,3] )
+      coef[8,3] * gather([ buf ] , from:[1,2,3])
+    }
+  }*6
+).first
+```
