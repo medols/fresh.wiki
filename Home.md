@@ -44,7 +44,7 @@ Fresh reduces the complexity with the [Proc:*](http://www.rubydoc.info/gems/fres
 ```ruby
 require "fresh-mc"
 
-p proc{8.times.map{|i| bcast [i] , [0] , from:0 , to:0..3}.flatten }*4
+p proc{8.times.map{|i| bcast [i], from:root , to:all}.flatten }*4
 ```
 
 
