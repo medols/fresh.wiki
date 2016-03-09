@@ -8,8 +8,6 @@ Fresh aims at reducing the code complexity in such cases.
 
 This is a simple multi-core program that broadcasts each element of the sequence 0..7 from node root [0] to all the available nodes [0,1,2,3].
 
-Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
-
 ```ruby
 require 'rubinius/actor'
 
@@ -43,7 +41,7 @@ sleep 1
 p result
 ```
 
-Using the frehs-mc gem the code becomes:
+Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
 
 ```ruby
 require "fresh-mc"
@@ -54,8 +52,6 @@ p proc{8.times.map{|i| bcast [i], from:root , to:all}.flatten }*4
 ## Simple multi-stage
 
 In this example, the multi-core program distributes input values from two generator nodes (stage one) to three processing nodes (stage two), then gathers all results in one display node (stage three).
-
-Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Fresh:gather) and the [allgather](http://www.rubydoc.info/gems/fresh-mc/Fresh:allgather) methods.
 
 ```ruby
 require 'rubinius/actor'
@@ -126,7 +122,7 @@ slave_node_0 << 1
 sleep 1
 ```
 
-Using the frehs-mc gem the code becomes:
+Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Fresh:gather) and the [allgather](http://www.rubydoc.info/gems/fresh-mc/Fresh:allgather) methods.
 
 ```ruby
 require "fresh-mc"
