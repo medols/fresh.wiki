@@ -1,12 +1,14 @@
 # Fresh multi-core
 
-Managing large sets of threads (nodes) and collective communications requires extensive coding.
+Managing large sets of threads (nodes) with their respective collective communications (links) may require extensive coding when dealing with complex system topologies.
+
+Fresh aims at reducing the code complexity of such cases.
 
 ## Simple broadcast
 
-In this example, the multi-core program broadcasts each element of the sequence 0..7 from node root [0] to all nodes [0,1,2,3].
+This is a simple multi-core program that broadcasts each element of the sequence 0..7 from node root [0] to all the available nodes [0,1,2,3].
 
-Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
+Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
 
 ```ruby
 require 'rubinius/actor'
