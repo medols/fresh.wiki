@@ -49,7 +49,7 @@ require "fresh-mc"
 p proc{8.times.map{|i| bcast [i], from:root , to:all}.flatten }*4
 ```
 
-## Simple multistage
+## Simple multi-stage
 
 In this example, the multi-core program distributes input values from two generator nodes (stage one) to three processing nodes (stage two), then gathers all results in one display node (stage three).
 
