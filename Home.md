@@ -41,7 +41,7 @@ sleep 1
 p result
 ```
 
-Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) multiplier and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
+Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
 
 ```ruby
 require "fresh-mc"
