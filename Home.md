@@ -6,7 +6,7 @@ Fresh aims at reducing the code complexity in such cases.
 
 ## Simple broadcast
 
-This is a simple multi-core program that broadcasts each element of the sequence 0..7 from node root [0] to all the available nodes [0,1,2,3].
+This multi-core program broadcasts each element of the sequence 0..7 from node root [0] to all the available nodes [0,1,2,3].
 
 ```ruby
 require 'rubinius/actor'
@@ -41,7 +41,7 @@ sleep 1
 p result
 ```
 
-Fresh reduces the complexity using the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
+Fresh reduces the complexity using the thread multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*) and the broadcast [Fresh:bcast](http://www.rubydoc.info/gems/fresh-mc/Fresh:bcast) methods.
 
 ```ruby
 require "fresh-mc"
@@ -122,7 +122,7 @@ slave_node_0 << 1
 sleep 1
 ```
 
-Fresh reduces the complexity with the thread multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Array:gather), the [allgather](http://www.rubydoc.info/gems/fresh-mc/Array:allgather) and the dot product [Array:*](http://www.rubydoc.info/gems/fresh-mc/Array:*) array methods.
+Fresh can compress the system to a single line. It reduces the complexity using the thread multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Array:gather), the [allgather](http://www.rubydoc.info/gems/fresh-mc/Array:allgather) and the dot product Array:* (dynamic) array methods.
 
 ```ruby
 require "fresh-mc"
