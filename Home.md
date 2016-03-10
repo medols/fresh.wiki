@@ -57,7 +57,7 @@ In this example, the multi-core program distributes input values from two genera
 require 'rubinius/actor'
 
 value= [[4,2,3,8,4,6,1],[2,4,8,16,32,64,48]] 
-coef = [1,2,1,2,1,2,3,2,3,2,1,2,1,2,1,2,3,2,3,2]
+coef = [1,2,1,2,1,2,3,2,3,2]
 
 slave_node_3 = nil
 slave_node_4 = nil
