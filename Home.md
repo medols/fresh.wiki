@@ -122,7 +122,7 @@ slave_node_0 << 1
 sleep 1
 ```
 
-Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Fresh:gather) and the [allgather](http://www.rubydoc.info/gems/fresh-mc/Fresh:allgather) methods.
+Fresh reduces the complexity with the proc multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Array:gather), the [allgather](http://www.rubydoc.info/gems/fresh-mc/Array:allgather) and the dot product [Array:*](http://www.rubydoc.info/gems/fresh-mc/Array:*) array methods.
 
 ```ruby
 require "fresh-mc"
