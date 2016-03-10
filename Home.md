@@ -133,8 +133,7 @@ coef=[0,1,2,1,2,1,2,3,2,3,2,0,0]
 puts (
   proc{
     7.times.map{|i|
-      buf = coef[2*rank,2] * allgather( [val[rank][i]] , from:[4,5] , to:[1,2,3] )
-      coef[8,3] * gather([ buf ] , from:[1,2,3])
+      [coef[2*rank,2]*[val[rank][i]].allgather(from:[4,5],to:[1,2,3])].gather(from:[1,2,3])*coef[8,3]
     }
   }*6
 ).first
