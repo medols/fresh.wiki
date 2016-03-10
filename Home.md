@@ -2,7 +2,7 @@
 
 Managing large sets of threads (nodes) with their respective collective communications (links) may require extensive coding when dealing with complex system topologies.
 
-Fresh aims at reducing the code complexity in such cases.
+Fresh aims at reducing the code complexity in such cases. The following diagram is an example of the allgather communication pattern: concatenate send buffers sbuf from nodes [4,5] and distribute copies to receive buffers rbuf at nodes [1,2,3].
 
 ## Simple broadcast
 
