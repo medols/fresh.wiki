@@ -4,6 +4,8 @@ Managing large sets of threads (nodes) with their respective collective communic
 
 Fresh aims at reducing the code complexity in such cases. The following diagram is an example of the allgather communication pattern: concatenate send buffers sbuf from nodes [4,5] and distribute copies to receive buffers rbuf at nodes [1,2,3].
 
+![Figure 1: allgather.](https://raw.githubusercontent.com/medols/fresh/master/doc/allgather.png)
+
 ## Simple broadcast
 
 This multi-core program broadcasts each element of the sequence 0..7 from node root [0] to all the available nodes [0,1,2,3].
