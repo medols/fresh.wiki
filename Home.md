@@ -124,7 +124,7 @@ slave_node_0 << 1
 sleep 1
 ```
 
-Fresh can compress the system to a single line. It reduces the complexity using the thread multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Array:gather), the [allgather](http://www.rubydoc.info/gems/fresh-mc/Array:allgather) and the dot product Array:* (dynamic) array methods.
+Fresh can compress the system to a single line. It reduces the complexity using the thread multiplier [Proc:*](http://www.rubydoc.info/gems/fresh-mc/Proc:*), the [gather](http://www.rubydoc.info/gems/fresh-mc/Array:gather), the [allgather](http://www.rubydoc.info/gems/fresh-mc/Array:allgather) and the dot product (dynamic Array:*) methods.
 
 ```ruby
 require "fresh-mc"
